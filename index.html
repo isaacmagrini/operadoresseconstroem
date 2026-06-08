@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Operadores Se Constroem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #121212;
+  --bg2: #1A1A1A;
+  --panel: #23201D;
+  --wood: #4A3426;
+  --accent: #A67C52;
+  --text: #EAEAEA;
+  --text2: #B8B8B8;
+  --alert: #C86B4A;
+  --ok: #728C69;
+  --border: rgba(166,124,82,0.18);
+  --border2: rgba(166,124,82,0.32);
+  --safe: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* GRAIN */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════
+   SPLASH
+═══════════════════════════════ */
+#splash {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe);
+  gap: 1.5rem;
+  transition: opacity 0.7s, visibility 0.7s;
+}
+#splash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.sp-line { width: 48px; height: 1px; background: var(--accent); animation: fin 0.5s ease forwards; opacity: 0; }
+.sp-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 8vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  animation: rup 0.7s ease 0.2s forwards; opacity: 0;
+}
+.sp-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: center;
+  animation: fin 0.5s ease 0.7s forwards; opacity: 0;
+}
+.sp-lema {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text2);
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 2;
+  animation: fin 0.5s ease 1s forwards; opacity: 0;
+}
+#sp-btn {
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+  animation: fin 0.5s ease 1.4s forwards; opacity: 0;
+  min-height: 48px;
+}
+#sp-btn:active { background: var(--accent); color: var(--bg); }
+
+@keyframes fin { to { opacity: 1; } }
+@keyframes rup { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+/* ═══════════════════════════════
+   BRIEFING
+═══════════════════════════════ */
+#briefing {
+  position: fixed; inset: 0;
+  background: var(--bg);
+  z-index: 900;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.7s, visibility 0.7s;
+}
+#briefing.out { opacity: 0; visibility: hidden; pointer-events: none; }
+#briefing.hidden { display: none; }
+
+.br-inner {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem var(--safe) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.br-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.br-tag::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.br-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  padding-bottom: 2rem;
+}
+.br-title em { font-style: normal; color: var(--accent); }
+
+.br-blocks {
+  border: 1px solid var(--border);
+  margin-bottom: 1.2rem;
+}
+.br-block {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.br-block:last-child { border-bottom: none; }
+.br-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  padding-top: 0.18rem;
+  min-width: 22px;
+}
+.br-txt { font-size: 0.82rem; line-height: 1.7; color: var(--text2); }
+.br-txt strong { color: var(--text); font-weight: 500; }
+
+/* DADOS / LGPD */
+.br-dados {
+  border: 1px solid var(--border2);
+  background: rgba(166,124,82,0.04);
+  margin-bottom: 1.2rem;
+}
+.br-dados-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.9rem 1.2rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+.br-dados-body { padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+.br-dado-row { display: flex; gap: 0.8rem; align-items: flex-start; }
+.br-dado-icon { font-size: 0.65rem; color: var(--ok); flex-shrink: 0; padding-top: 0.1rem; font-family: 'IBM Plex Mono', monospace; }
+.br-dado-text { font-size: 0.78rem; line-height: 1.65; color: var(--text2); }
+.br-dado-text strong { color: var(--text); font-weight: 500; }
+
+.br-aviso {
+  background: rgba(200,107,74,0.06);
+  border: 1px solid rgba(200,107,74,0.28);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.br-aviso-icon { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--alert); flex-shrink: 0; padding-top: 0.1rem; }
+.br-aviso-txt { font-size: 0.8rem; line-height: 1.7; color: var(--text2); }
+.br-aviso-txt strong { color: var(--alert); font-weight: 500; }
+
+.br-footer { display: flex; flex-direction: column; gap: 1rem; }
+.br-by { font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; letter-spacing: 0.2em; color: #555; text-transform: uppercase; }
+.br-by span { color: var(--accent); }
+#br-btn {
+  width: 100%;
+  padding: 1.05rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+  min-height: 52px;
+}
+#br-btn:active { background: var(--accent); color: var(--bg); }
+
+/* ═══════════════════════════════
+   APP
+═══════════════════════════════ */
+#app { display: none; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+#app.on { display: flex; }
+
+/* HEADER */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem var(--safe);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 0.5rem;
+}
+.h-brand { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
+.h-mark {
+  width: 32px; height: 32px;
+  border: 1px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.h-mark svg { width: 16px; height: 16px; }
+.h-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.h-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  display: none;
+}
+@media (min-width: 480px) { .h-date { display: block; } }
+.h-reset {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  min-height: 36px;
+}
+.h-reset:active { border-color: var(--accent); color: var(--accent); }
+
+/* PROGRESS */
+#prog {
+  display: flex;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#prog::-webkit-scrollbar { display: none; }
+.ps {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text2);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  min-height: 40px;
+}
+.ps.active { color: var(--accent); border-bottom-color: var(--accent); }
+.ps.done { color: var(--ok); }
+.ps-n {
+  width: 16px; height: 16px;
+  border: 1px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.5rem; flex-shrink: 0;
+}
+.ps.done .ps-n { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+
+/* MAIN */
+main {
+  flex: 1;
+  padding: 1.5rem var(--safe) 2rem;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* PHASE */
+.phase { display: none; animation: sli 0.35s ease; }
+.phase.active { display: block; }
+@keyframes sli { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+.ph-head {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.ph-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--wood);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ph-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+.ph-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 5vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.ph-desc { font-size: 0.78rem; color: var(--text2); line-height: 1.65; }
+
+/* FIELD */
+.field { margin-bottom: 1.5rem; }
+.f-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.f-hint { font-size: 0.72rem; color: var(--text2); margin-bottom: 0.6rem; line-height: 1.6; }
+.f-hint span {
+  display: inline-block;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.45rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--text2);
+  margin: 0.12rem;
+}
+
+textarea, input[type="text"] {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  padding: 0.9rem 1rem;
+  resize: vertical;
+  transition: border-color 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea:focus, input[type="text"]:focus { border-color: var(--accent); }
+textarea { min-height: 110px; }
+textarea::placeholder, input::placeholder { color: #484848; }
+
+/* THREATS */
+.t-list { display: flex; flex-direction: column; gap: 0.9rem; }
+.t-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 1rem;
+}
+.t-item-top {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.t-name-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  outline: none;
+  -webkit-appearance: none;
+}
+.t-name-input:focus { border-bottom-color: var(--accent); }
+.t-del {
+  background: none; border: none;
+  color: var(--alert); cursor: pointer;
+  font-size: 1rem; opacity: 0.5;
+  flex-shrink: 0; padding: 4px;
+  min-width: 32px; min-height: 32px;
+  display: flex; align-items: center; justify-content: center;
+}
+.t-del:active { opacity: 1; }
+
+.t-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 0.8rem; }
+.t-field label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 0.35rem;
+}
+.bseg { display: flex; }
+.bseg button {
+  flex: 1;
+  padding: 0.48rem 0.2rem;
+  border: 1px solid var(--border);
+  border-left: none;
+  background: transparent;
+  color: var(--text2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-height: 36px;
+}
+.bseg button:first-child { border-left: 1px solid var(--border); }
+.bseg .a { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.bseg .al { background: var(--alert); border-color: var(--alert); color: var(--bg); }
+.bseg .ok { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+
+.t-sub label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 0.35rem;
+  margin-top: 0.8rem;
+}
+.t-sub input {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+#add-threat {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px dashed var(--border2);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 0.9rem;
+  min-height: 48px;
+}
+#add-threat:active { background: var(--panel); }
+
+/* BUILD */
+.b-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.b-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 0.8rem 1rem;
+}
+.b-arrow { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; flex-shrink: 0; }
+.b-item input[type="text"] { flex: 1; border: none; background: transparent; padding: 0; font-size: 0.9rem; }
+.b-item input:focus { border: none; }
+.b-rm {
+  background: none; border: none;
+  color: var(--alert); cursor: pointer;
+  opacity: 0.4; font-size: 0.9rem;
+  min-width: 32px; min-height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.b-rm:active { opacity: 1; }
+#add-build {
+  padding: 0.7rem 1.2rem;
+  border: 1px dashed var(--border2);
+  background: transparent;
+  color: var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 0.6rem;
+  min-height: 44px;
+}
+#add-build:active { background: var(--panel); }
+
+/* MISSION */
+.m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+@media (max-width: 400px) { .m-grid { grid-template-columns: 1fr; } }
+.m-card { background: var(--panel); border: 1px solid var(--border); padding: 1.1rem; }
+.m-card-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.m-card-tag.al { color: var(--alert); }
+.m-card-tag.ok { color: var(--ok); }
+.m-card-tag.ac { color: var(--accent); }
+.m-card-tag.mu { color: var(--text2); }
+.m-val { font-size: 0.85rem; line-height: 1.65; }
+.m-val.big { font-family: 'Playfair Display', serif; font-size: 1rem; }
+.m-val.num { font-family: 'Playfair Display', serif; font-size: 2.2rem; line-height: 1; }
+.m-sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; color: var(--text2); margin-top: 0.3rem; }
+
+.rep-div { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.rep-sec { margin-bottom: 1.5rem; }
+.rep-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+}
+.rep-body { font-size: 0.82rem; line-height: 1.75; color: var(--text2); }
+.rep-row { display: flex; gap: 0.8rem; margin-bottom: 0.5rem; font-size: 0.8rem; }
+.rep-k { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: var(--text2); min-width: 90px; flex-shrink: 0; padding-top: 0.1rem; }
+
+.tbadge {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-right: 0.3rem;
+}
+.b-crit { background: var(--alert); color: var(--bg); }
+.b-alto { background: #8B4A30; color: var(--text); }
+.b-med  { background: #6B5A30; color: var(--text); }
+.b-bx   { background: var(--panel); border: 1px solid var(--border); color: var(--text2); }
+.t-block-rep { margin-bottom: 1rem; padding: 0.9rem; background: var(--panel); border: 1px solid var(--border); }
+
+/* NAV BUTTONS */
+.navs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  gap: 0.8rem;
+}
+.btn-p, .btn-n {
+  padding: 0.9rem 1.4rem;
+  border: 1px solid var(--border2);
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 48px;
+}
+.btn-p { color: var(--text2); flex-shrink: 0; }
+.btn-p:active { color: var(--text); border-color: var(--text2); }
+.btn-n { color: var(--accent); border-color: var(--accent); flex: 1; }
+.btn-n:active { background: var(--accent); color: var(--bg); }
+.btn-exp {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid var(--ok);
+  background: transparent;
+  color: var(--ok);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 48px;
+  margin-top: 1rem;
+}
+.btn-exp:active { background: var(--ok); color: var(--bg); }
+
+/* FOOTER */
+footer {
+  padding: 1rem var(--safe);
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.f-lema { font-family: 'IBM Plex Mono', monospace; font-size: 0.56rem; color: var(--text2); letter-spacing: 0.12em; text-transform: uppercase; }
+.f-lema span { color: var(--accent); }
+.f-by { font-family: 'IBM Plex Mono', monospace; font-size: 0.5rem; color: #444; letter-spacing: 0.18em; text-transform: uppercase; text-align: right; }
+.f-by span { color: var(--accent); }
+#save-ind {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--ok);
+  letter-spacing: 0.1em;
+  opacity: 0; transition: opacity 0.3s;
+  flex-shrink: 0;
+}
+#save-ind.on { opacity: 1; }
+
+/* RESET DIALOG */
+#dlg {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe);
+}
+#dlg.on { display: flex; }
+.dlg-box {
+  background: var(--panel);
+  border: 1px solid var(--border2);
+  padding: 2rem;
+  max-width: 340px;
+  width: 100%;
+}
+.dlg-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.7rem; }
+.dlg-txt { font-size: 0.8rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.3rem; }
+.dlg-btns { display: flex; gap: 0.8rem; }
+.dlg-btns button {
+  flex: 1; padding: 0.8rem;
+  border: 1px solid var(--border2);
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.15em;
+  text-transform: uppercase; cursor: pointer;
+  transition: all 0.2s; min-height: 48px;
+}
+#dlg-yes { color: var(--alert); border-color: var(--alert); }
+#dlg-yes:active { background: var(--alert); color: var(--bg); }
+#dlg-no { color: var(--text2); }
+#dlg-no:active { color: var(--text); border-color: var(--text2); }
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--wood); }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-line"></div>
+  <div class="sp-title">Operadores<br>Se Constroem</div>
+  <div class="sp-sub">Consciência Situacional Pessoal</div>
+  <div class="sp-lema">
+    Situe-se. Entenda o terreno.<br>
+    Identifique as ameaças. Continue construindo.
+  </div>
+  <button id="sp-btn">▸ Iniciar Operação</button>
+</div>
+
+<!-- BRIEFING -->
+<div id="briefing" class="hidden">
+  <div class="br-inner">
+
+    <div class="br-tag">Briefing Inicial</div>
+
+    <div class="br-title">
+      Aqui você não vai se motivar.<br>
+      Aqui você vai <em>operar</em>.
+    </div>
+
+    <div class="br-blocks">
+      <div class="br-block">
+        <div class="br-num">01</div>
+        <div class="br-txt"><strong>Esta não é uma ferramenta de produtividade.</strong> Não existem hábitos, streaks ou metas coloridas. Existe uma pergunta: onde você está e o que está fazendo com isso.</div>
+      </div>
+      <div class="br-block">
+        <div class="br-num">02</div>
+        <div class="br-txt"><strong>Operadores se situam antes de agir.</strong> Você vai mapear a realidade sem filtro. O que existe, existe. A clareza vem do mapa, não da esperança.</div>
+      </div>
+      <div class="br-block">
+        <div class="br-num">03</div>
+        <div class="br-txt"><strong>Você vai identificar ameaças reais.</strong> Dívidas, conflitos, hábitos destrutivos, falta de direção — elas têm nome e impacto. Nomear é o primeiro ato de controle.</div>
+      </div>
+      <div class="br-block">
+        <div class="br-num">04</div>
+        <div class="br-txt"><strong>Mesmo sob pressão, você constrói.</strong> Estabilizar não é estagnação. É a base que permite evolução real. O operador que segura a posição avança.</div>
+      </div>
+    </div>
+
+    <!-- POLÍTICA DE DADOS / LGPD -->
+    <div class="br-dados">
+      <div class="br-dados-title">Política de Dados · LGPD</div>
+      <div class="br-dados-body">
+        <div class="br-dado-row">
+          <div class="br-dado-icon">✓</div>
+          <div class="br-dado-text"><strong>Nenhum dado é coletado ou transmitido.</strong> Tudo que você escreve aqui fica exclusivamente no armazenamento local do seu navegador (localStorage). Nada sai do seu dispositivo.</div>
+        </div>
+        <div class="br-dado-row">
+          <div class="br-dado-icon">✓</div>
+          <div class="br-dado-text"><strong>Não existe histórico entre sessões.</strong> Esta ferramenta não cria conta, não registra login e não mantém perfil. Cada operação é sua e só sua.</div>
+        </div>
+        <div class="br-dado-row">
+          <div class="br-dado-icon">✓</div>
+          <div class="br-dado-text"><strong>Não há servidor, banco de dados ou backend.</strong> Este é um site estático. Não existe infraestrutura capaz de armazenar suas informações, nem de terceiros.</div>
+        </div>
+        <div class="br-dado-row">
+          <div class="br-dado-icon">✓</div>
+          <div class="br-dado-text"><strong>Você controla seus dados.</strong> Use o botão "Reiniciar" para apagar tudo a qualquer momento. Ou limpe o armazenamento do navegador. O controle é completamente seu, conforme a LGPD (Lei 13.709/2018).</div>
+        </div>
+        <div class="br-dado-row">
+          <div class="br-dado-icon">✓</div>
+          <div class="br-dado-text"><strong>Exportação em .txt.</strong> Ao final, você pode exportar um relatório em texto puro para guardar onde quiser. O arquivo fica no seu dispositivo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="br-aviso">
+      <div class="br-aviso-icon">▲</div>
+      <div class="br-aviso-txt"><strong>Esta ferramenta exige honestidade.</strong> Se você vier para se enganar, ela não vai funcionar. Se vier disposto a olhar para a realidade — ela vai te dar clareza. O desconforto faz parte da operação. Conclua a missão.</div>
+    </div>
+
+    <div class="br-footer">
+      <div class="br-by">Operadores Se Constroem · by <span>SKYMRAK</span></div>
+      <button id="br-btn">▸ Estou pronto. Iniciar.</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <header>
+    <div class="h-brand">
+      <div class="h-mark">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#A67C52" stroke-width="1.1">
+          <path d="M8 1 L15 4.5 L15 11.5 L8 15 L1 11.5 L1 4.5 Z"/>
+          <path d="M8 5 L8 11 M4.5 6.5 L11.5 6.5 M4.5 9.5 L11.5 9.5"/>
+        </svg>
+      </div>
+      <div class="h-name">O.S.C.</div>
+    </div>
+    <div class="h-date" id="hdate">—</div>
+    <button class="h-reset" onclick="openDlg()">↺ Reiniciar</button>
+  </header>
+
+  <div id="prog"></div>
+
+  <main>
+
+    <!-- FASE 1 -->
+    <div class="phase active" id="ph0">
+      <div class="ph-head">
+        <div class="ph-n">01</div>
+        <div>
+          <div class="ph-tag">Fase 1 · Mapeamento</div>
+          <div class="ph-title">Situação Atual</div>
+          <div class="ph-desc">Antes de resolver, localize-se. Descreva o que existe hoje na sua vida, sem filtro.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="f-label">O que existe hoje na sua vida?</label>
+        <div class="f-hint">Ex: <span>Trabalho</span><span>Saúde</span><span>Finanças</span><span>Família</span><span>Rotina</span></div>
+        <textarea id="situacao" placeholder="Descreva sua situação atual. Seja objetivo. A realidade antes da emoção." rows="7"></textarea>
+      </div>
+      <div class="navs">
+        <span></span>
+        <button class="btn-n" onclick="next()">Inventário ▸</button>
+      </div>
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase" id="ph1">
+      <div class="ph-head">
+        <div class="ph-n">02</div>
+        <div>
+          <div class="ph-tag">Fase 2 · Recursos</div>
+          <div class="ph-title">Inventário</div>
+          <div class="ph-desc">O operador conhece seus ativos antes de entrar em campo. Sem ilusões. Sem omissões.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="f-label">Suas Forças</label>
+        <div class="f-hint">Ex: <span>Persistência</span><span>Coragem</span><span>Disciplina</span><span>Conhecimento</span></div>
+        <textarea id="forcas" placeholder="O que você tem a seu favor?" rows="5"></textarea>
+      </div>
+      <div class="field">
+        <label class="f-label">Suas Fraquezas</label>
+        <div class="f-hint">Ex: <span>Procrastinação</span><span>Impulsividade</span><span>Falta de foco</span></div>
+        <textarea id="fraquezas" placeholder="O que trabalha contra você?" rows="5"></textarea>
+      </div>
+      <div class="navs">
+        <button class="btn-p" onclick="prev()">◂ Situação</button>
+        <button class="btn-n" onclick="next()">Objetivos ▸</button>
+      </div>
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase" id="ph2">
+      <div class="ph-head">
+        <div class="ph-n">03</div>
+        <div>
+          <div class="ph-tag">Fase 3 · Direção</div>
+          <div class="ph-title">Objetivos</div>
+          <div class="ph-desc">O que você está construindo? Não metas. Não sonhos. Construções reais.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="f-label">O que você quer construir?</label>
+        <div class="f-hint">Ex: <span>Saúde</span><span>Finanças</span><span>Conhecimento</span><span>Negócio</span><span>Carreira</span></div>
+        <textarea id="objetivos" placeholder="Concreto e honesto." rows="7"></textarea>
+      </div>
+      <div class="navs">
+        <button class="btn-p" onclick="prev()">◂ Inventário</button>
+        <button class="btn-n" onclick="next()">Ameaças ▸</button>
+      </div>
+    </div>
+
+    <!-- FASE 4-6 -->
+    <div class="phase" id="ph3">
+      <div class="ph-head">
+        <div class="ph-n">04</div>
+        <div>
+          <div class="ph-tag">Fase 4–6 · Risco</div>
+          <div class="ph-title">Ameaças</div>
+          <div class="ph-desc">Identifique o que prejudica sua operação. Avalie impacto. Defina contenção.</div>
+        </div>
+      </div>
+      <div class="t-list" id="tlist"></div>
+      <button id="add-threat" onclick="addThreat()">+ Adicionar Ameaça</button>
+      <div class="navs">
+        <button class="btn-p" onclick="prev()">◂ Objetivos</button>
+        <button class="btn-n" onclick="next()">Construção ▸</button>
+      </div>
+    </div>
+
+    <!-- FASE 7 -->
+    <div class="phase" id="ph4">
+      <div class="ph-head">
+        <div class="ph-n">07</div>
+        <div>
+          <div class="ph-tag">Fase 7 · Evolução</div>
+          <div class="ph-title">Construção Ativa</div>
+          <div class="ph-desc">Mesmo sob pressão, o operador evolui. O que você está construindo hoje?</div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="f-label">O que você está construindo?</label>
+        <div class="f-hint">Ex: <span>Academia</span><span>Programação</span><span>Inglês</span><span>Finanças</span></div>
+        <div class="b-list" id="blist"></div>
+        <button id="add-build" onclick="addBuild()">+ Adicionar item</button>
+      </div>
+      <div class="field">
+        <label class="f-label">Observações Livres</label>
+        <div class="f-hint">Espaço sem filtro. Escreva o que precisar.</div>
+        <textarea id="obs" placeholder="..." rows="5"></textarea>
+      </div>
+      <div class="navs">
+        <button class="btn-p" onclick="prev()">◂ Ameaças</button>
+        <button class="btn-n" onclick="genMission()">▸ Gerar Missão</button>
+      </div>
+    </div>
+
+    <!-- FASE 8 -->
+    <div class="phase" id="ph5">
+      <div class="ph-head">
+        <div class="ph-n">08</div>
+        <div>
+          <div class="ph-tag">Fase 8 · Relatório</div>
+          <div class="ph-title">Missão Atual</div>
+          <div class="ph-desc">Situação compreendida. Seu mapa operacional para esta fase.</div>
+        </div>
+      </div>
+      <div class="m-grid" id="mcards"></div>
+      <hr class="rep-div">
+      <div id="mreport"></div>
+      <div class="navs" style="flex-direction:column;align-items:stretch">
+        <div style="display:flex;gap:0.8rem">
+          <button class="btn-p" onclick="prev()">◂ Construção</button>
+          <button class="btn-n" onclick="genMission()">↺ Atualizar</button>
+        </div>
+        <button class="btn-exp" onclick="exportTxt()">↓ Exportar Relatório (.txt)</button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div>
+      <div class="f-lema">Porque <span>operadores se constroem</span>.</div>
+      <div class="f-by">by <span>SKYMRAK</span></div>
+    </div>
+    <div id="save-ind">✓ Salvo</div>
+  </footer>
+
+</div>
+
+<!-- RESET DIALOG -->
+<div id="dlg">
+  <div class="dlg-box">
+    <div class="dlg-title">Reiniciar Operação?</div>
+    <div class="dlg-txt">Todos os dados serão apagados permanentemente. Esta ação não pode ser desfeita.</div>
+    <div class="dlg-btns">
+      <button id="dlg-yes" onclick="resetAll()">Confirmar</button>
+      <button id="dlg-no" onclick="closeDlg()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STEPS = ['Situação','Inventário','Objetivos','Ameaças','Construção','Missão'];
+let cur = 0;
+let threats = [];
+let builds = [];
+const KEY = 'osc2';
+
+// INIT
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('hdate').textContent = new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+  buildProg();
+  load();
+
+  document.getElementById('sp-btn').addEventListener('click', () => {
+    document.getElementById('splash').classList.add('out');
+    const br = document.getElementById('briefing');
+    br.classList.remove('hidden');
+  });
+
+  document.getElementById('br-btn').addEventListener('click', () => {
+    document.getElementById('briefing').classList.add('out');
+    const app = document.getElementById('app');
+    app.classList.add('on');
+    renderPhase(cur);
+  });
+
+  document.querySelectorAll('textarea').forEach(el => {
+    el.addEventListener('input', debounce(save, 700));
+  });
+});
+
+function debounce(fn, ms) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+// PROGRESS
+function buildProg() {
+  const el = document.getElementById('prog');
+  el.innerHTML = '';
+  STEPS.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'ps' + (i === cur ? ' active' : '') + (i < cur ? ' done' : '');
+    d.innerHTML = `<span class="ps-n">${i < cur ? '✓' : i+1}</span>${s}`;
+    if (i <= cur) d.onclick = () => goTo(i);
+    el.appendChild(d);
+  });
+  // scroll active into view
+  const active = el.querySelector('.ps.active');
+  if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+}
+
+function renderPhase(idx) {
+  document.querySelectorAll('.phase').forEach((p,i) => p.classList.toggle('active', i === idx));
+  buildProg();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function next() { save(); if (cur < 5) { cur++; renderPhase(cur); } }
+function prev() { if (cur > 0) { cur--; renderPhase(cur); } }
+function goTo(i) { cur = i; renderPhase(i); }
+
+// THREATS
+function addThreat(data) {
+  const t = data || { id: uid(), name:'', impact:'', solvable:'', containment:'', origin:'' };
+  if (!data) threats.push(t);
+  renderThreats();
+}
+
+function renderThreats() {
+  const el = document.getElementById('tlist');
+  el.innerHTML = '';
+  threats.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 't-item';
+    d.innerHTML = `
+      <div class="t-item-top">
+        <input type="text" class="t-name-input" placeholder="Descreva a ameaça..." value="${x(t.name)}" oninput="ut('${t.id}','name',this.value)">
+        <button class="t-del" onclick="rmThreat('${t.id}')">✕</button>
+      </div>
+      <div class="t-row">
+        <div class="t-field">
+          <label>Impacto</label>
+          <div class="bseg" id="imp-${t.id}">
+            <button onclick="ut('${t.id}','impact','baixo');hImp('${t.id}','baixo')" class="${t.impact==='baixo'?'a':''}">Baixo</button>
+            <button onclick="ut('${t.id}','impact','medio');hImp('${t.id}','medio')" class="${t.impact==='medio'?'a':''}">Médio</button>
+            <button onclick="ut('${t.id}','impact','alto');hImp('${t.id}','alto')" class="${t.impact==='alto'?'al':''}">Alto</button>
+            <button onclick="ut('${t.id}','impact','critico');hImp('${t.id}','critico')" class="${t.impact==='critico'?'al':''}">Crít.</button>
+          </div>
+        </div>
+        <div class="t-field">
+          <label>Resolúvel agora?</label>
+          <div class="bseg" id="sol-${t.id}">
+            <button onclick="ut('${t.id}','solvable','sim');hSol('${t.id}','sim')" class="${t.solvable==='sim'?'ok':''}">Sim</button>
+            <button onclick="ut('${t.id}','solvable','parcial');hSol('${t.id}','parcial')" class="${t.solvable==='parcial'?'a':''}">Parcial</button>
+            <button onclick="ut('${t.id}','solvable','nao');hSol('${t.id}','nao')" class="${t.solvable==='nao'?'al':''}">Não</button>
+          </div>
+        </div>
+      </div>
+      <div class="t-sub">
+        <label>O que impede que piore?</label>
+        <input type="text" placeholder="Ação de contenção..." value="${x(t.containment)}" oninput="ut('${t.id}','containment',this.value)">
+        <label>Origem do problema</label>
+        <input type="text" placeholder="Falta de planejamento, impulsividade..." value="${x(t.origin)}" oninput="ut('${t.id}','origin',this.value)">
+      </div>`;
+    el.appendChild(d);
+
+    // bind sub-inputs save
+    d.querySelectorAll('input').forEach(inp => inp.addEventListener('input', debounce(save, 700)));
+  });
+}
+
+function hImp(id, val) {
+  const btns = document.querySelectorAll(`#imp-${id} button`);
+  btns.forEach(b => b.className = '');
+  const map = { baixo:'a', medio:'a', alto:'al', critico:'al' };
+  const b = document.querySelector(`#imp-${id} button:nth-child(${['baixo','medio','alto','critico'].indexOf(val)+1})`);
+  if (b) b.className = map[val];
+}
+function hSol(id, val) {
+  const btns = document.querySelectorAll(`#sol-${id} button`);
+  btns.forEach(b => b.className = '');
+  const map = { sim:'ok', parcial:'a', nao:'al' };
+  const b = document.querySelector(`#sol-${id} button:nth-child(${['sim','parcial','nao'].indexOf(val)+1})`);
+  if (b) b.className = map[val];
+}
+function ut(id, f, v) { const t = threats.find(x => x.id === id); if(t){ t[f]=v; save(); } }
+function rmThreat(id) { threats = threats.filter(t => t.id !== id); renderThreats(); save(); }
+
+// BUILDS
+function addBuild(val='') {
+  builds.push({ id: uid(), value: val });
+  renderBuilds();
+}
+function renderBuilds() {
+  const el = document.getElementById('blist');
+  el.innerHTML = '';
+  builds.forEach(b => {
+    const d = document.createElement('div');
+    d.className = 'b-item';
+    d.innerHTML = `
+      <span class="b-arrow">▸</span>
+      <input type="text" placeholder="Academia, Programação, Inglês..." value="${x(b.value)}" oninput="ub('${b.id}',this.value)">
+      <button class="b-rm" onclick="rmBuild('${b.id}')">✕</button>`;
+    el.appendChild(d);
+    d.querySelector('input').addEventListener('input', debounce(save, 700));
+  });
+}
+function ub(id, v) { const b = builds.find(b => b.id === id); if(b){ b.value=v; save(); } }
+function rmBuild(id) { builds = builds.filter(b => b.id !== id); renderBuilds(); save(); }
+
+// MISSION
+function genMission() {
+  save();
+  cur = 5; renderPhase(5);
+
+  const pri = ['critico','alto','medio','baixo'];
+  const sorted = [...threats].sort((a,b) => pri.indexOf(a.impact) - pri.indexOf(b.impact));
+  const top = sorted[0];
+  const bvals = builds.map(b => b.value).filter(Boolean);
+
+  document.getElementById('mcards').innerHTML = `
+    <div class="m-card" style="border-top:2px solid var(--alert)">
+      <div class="m-card-tag al">▲ Ameaça Prioritária</div>
+      <div class="m-val big">${top ? x(top.name)||'Sem nome' : 'Nenhuma registrada'}</div>
+      ${top&&top.impact?`<div class="m-sub" style="margin-top:0.5rem"><span class="tbadge b-${top.impact==='critico'?'crit':top.impact==='alto'?'alto':top.impact==='medio'?'med':'bx'}">${top.impact}</span></div>`:''}
+    </div>
+    <div class="m-card" style="border-top:2px solid var(--ok)">
+      <div class="m-card-tag ok">▸ Em Construção</div>
+      <div class="m-val">${bvals.length?bvals.join('<br>'):'Nenhum item'}</div>
+    </div>
+    <div class="m-card" style="border-top:2px solid var(--accent)">
+      <div class="m-card-tag ac">⬡ Contenção</div>
+      <div class="m-val">${top&&top.containment?x(top.containment):'Não definida'}</div>
+    </div>
+    <div class="m-card" style="border-top:2px solid var(--border2)">
+      <div class="m-card-tag mu">≡ Total de Ameaças</div>
+      <div class="m-val num">${threats.length}</div>
+      <div class="m-sub">${threats.filter(t=>t.solvable==='sim').length} resolúveis agora</div>
+    </div>`;
+
+  const sit = document.getElementById('situacao').value;
+  const for_ = document.getElementById('forcas').value;
+  const fra = document.getElementById('fraquezas').value;
+  const obj = document.getElementById('objetivos').value;
+  const ob = document.getElementById('obs').value;
+
+  document.getElementById('mreport').innerHTML = `
+    <div class="rep-sec"><div class="rep-title">Situação Atual</div><div class="rep-body">${nb(sit)||'—'}</div></div>
+    <div class="rep-sec"><div class="rep-title">Inventário</div>
+      <div class="rep-row"><span class="rep-k">Forças</span><span class="rep-body">${nb(for_)||'—'}</span></div>
+      <div class="rep-row"><span class="rep-k">Fraquezas</span><span class="rep-body">${nb(fra)||'—'}</span></div>
+    </div>
+    <div class="rep-sec"><div class="rep-title">Objetivos</div><div class="rep-body">${nb(obj)||'—'}</div></div>
+    <div class="rep-sec"><div class="rep-title">Mapa de Ameaças</div>
+      ${threats.length===0?'<div class="rep-body">Nenhuma ameaça registrada.</div>':
+        threats.map(t=>`
+          <div class="t-block-rep">
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem">
+              ${t.impact?`<span class="tbadge b-${t.impact==='critico'?'crit':t.impact==='alto'?'alto':t.impact==='medio'?'med':'bx'}">${t.impact}</span>`:''}
+              <span style="font-size:0.85rem;font-family:'IBM Plex Mono',monospace">${x(t.name)||'—'}</span>
+            </div>
+            ${t.containment?`<div class="rep-row"><span class="rep-k">Contenção</span><span class="rep-body">${x(t.containment)}</span></div>`:''}
+            ${t.origin?`<div class="rep-row"><span class="rep-k">Origem</span><span class="rep-body">${x(t.origin)}</span></div>`:''}
+            ${t.solvable?`<div class="rep-row"><span class="rep-k">Resolúvel</span><span class="rep-body">${t.solvable}</span></div>`:''}
+          </div>`).join('')}
+    </div>
+    <div class="rep-sec"><div class="rep-title">Construção Ativa</div>
+      ${bvals.length===0?'<div class="rep-body">Nenhum item.</div>':
+        bvals.map(b=>`<div style="display:flex;gap:0.6rem;margin-bottom:0.4rem"><span style="color:var(--accent);font-family:'IBM Plex Mono',monospace">▸</span><span style="font-size:0.85rem">${x(b)}</span></div>`).join('')}
+    </div>
+    ${ob?`<div class="rep-sec"><div class="rep-title">Observações Livres</div><div class="rep-body">${nb(ob)}</div></div>`:''}`;
+}
+
+// EXPORT
+function exportTxt() {
+  const date = new Date().toISOString().slice(0,10);
+  const bvals = builds.map(b=>b.value).filter(Boolean);
+  const ob = document.getElementById('obs').value;
+  let t = `OPERADORES SE CONSTROEM · by SKYMRAK\nRelatório Operacional — ${date}\n${'='.repeat(48)}\n\n`;
+  t += `SITUAÇÃO ATUAL\n${'-'.repeat(30)}\n${document.getElementById('situacao').value}\n\n`;
+  t += `INVENTÁRIO\n${'-'.repeat(30)}\nForças:\n${document.getElementById('forcas').value}\n\nFraquezas:\n${document.getElementById('fraquezas').value}\n\n`;
+  t += `OBJETIVOS\n${'-'.repeat(30)}\n${document.getElementById('objetivos').value}\n\n`;
+  t += `AMEAÇAS\n${'-'.repeat(30)}\n`;
+  threats.forEach((th,i) => {
+    t += `${i+1}. ${th.name}\n`;
+    if(th.impact) t += `   Impacto: ${th.impact}\n`;
+    if(th.solvable) t += `   Resolúvel: ${th.solvable}\n`;
+    if(th.containment) t += `   Contenção: ${th.containment}\n`;
+    if(th.origin) t += `   Origem: ${th.origin}\n`;
+    t += '\n';
+  });
+  t += `CONSTRUÇÃO ATIVA\n${'-'.repeat(30)}\n`;
+  bvals.forEach(b => { t += `▸ ${b}\n`; });
+  if(ob) t += `\nOBSERVAÇÕES LIVRES\n${'-'.repeat(30)}\n${ob}\n`;
+  t += `\n${'='.repeat(48)}\nPorque operadores se constroem.\n`;
+
+  const blob = new Blob([t], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `operador_${date}.txt`;
+  a.click();
+}
+
+// STORAGE
+function save() {
+  const d = {
+    cur,
+    situacao: document.getElementById('situacao').value,
+    forcas: document.getElementById('forcas').value,
+    fraquezas: document.getElementById('fraquezas').value,
+    objetivos: document.getElementById('objetivos').value,
+    obs: document.getElementById('obs').value,
+    threats, builds
+  };
+  localStorage.setItem(KEY, JSON.stringify(d));
+  const ind = document.getElementById('save-ind');
+  ind.classList.add('on');
+  setTimeout(() => ind.classList.remove('on'), 1800);
+}
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (!d) { addThreat(); addBuild(); return; }
+    if (d.situacao) document.getElementById('situacao').value = d.situacao;
+    if (d.forcas) document.getElementById('forcas').value = d.forcas;
+    if (d.fraquezas) document.getElementById('fraquezas').value = d.fraquezas;
+    if (d.objetivos) document.getElementById('objetivos').value = d.objetivos;
+    if (d.obs) document.getElementById('obs').value = d.obs;
+    if (d.threats && d.threats.length) { threats = d.threats; renderThreats(); } else addThreat();
+    if (d.builds && d.builds.length) { builds = d.builds; renderBuilds(); } else addBuild();
+  } catch { addThreat(); addBuild(); }
+}
+
+// DIALOG
+function openDlg() { document.getElementById('dlg').classList.add('on'); }
+function closeDlg() { document.getElementById('dlg').classList.remove('on'); }
+function resetAll() { localStorage.removeItem(KEY); location.reload(); }
+
+// UTILS
+function uid() { return Math.random().toString(36).slice(2); }
+function x(s) { if(!s) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function nb(s) { if(!s) return ''; return x(s).replace(/\n/g,'<br>'); }
+</script>
+</body>
+</html>
